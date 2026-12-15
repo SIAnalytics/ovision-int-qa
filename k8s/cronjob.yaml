@@ -1,0 +1,35 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ovision-int-qa
+spec:
+  # 배포 전 이미지와 실행 시간을 확정한 뒤 일시 중지를 해제한다.
+  suspend: true
+  schedule: "0 1 * * *"
+  timeZone: Asia/Seoul
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 1800
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          containers:
+            - name: pytest
+              image: registry.example.com/ovision-int-qa:replace-me
+              args: ["-v", "--chromium-version=both"]
+              securityContext:
+                runAsNonRoot: true
+                allowPrivilegeEscalation: false
+              volumeMounts:
+                - name: shm
+                  mountPath: /dev/shm
+          volumes:
+            - name: shm
+              emptyDir:
+                medium: Memory
+                sizeLimit: 1Gi

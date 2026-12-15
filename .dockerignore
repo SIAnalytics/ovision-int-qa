@@ -1,0 +1,11 @@
+**
+!pyproject.toml
+!poetry.lock
+!**/*.py
+!scripts/install_chromium_108.sh
+.venv/
+.browsers/
+.git/
+__pycache__/
+reports/
+test-results/

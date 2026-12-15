@@ -1,0 +1,23 @@
+[project]
+name = "ovision-int-qa"
+version = "0.1.0"
+description = "OVISION Int QA 자동화 테스트"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pytest==8.3.3",
+    "pytest-playwright==0.5.2",
+    "playwright==1.47.0",
+    "psycopg2-binary>=2.9.9,<3",
+    "pytest-html==4.1.1",
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+pythonpath = ["."]
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
